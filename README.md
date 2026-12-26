@@ -2,24 +2,23 @@
 
 **Authors:** Chaskin Saroff and Dylan Bruening
 
-A Factorio: Space Age mod about building a factory without an engineer. The goal is to reach the edge of the solar system using only remote view, blueprints, construction robots and remotely driven vehicles.
+Play Factorio: Space Age without an engineer. Place ghosts from the map, send construction bots to build a factory, then drive beyond the reach of your first four roboports.
 
-**Prototype — not yet a playable characterless start.** The mod currently enables remote driving for cars and gives them a 4×4 equipment grid. The first experiment asks whether a car can build and supply an outpost beyond the reach of a stationary roboport, without logistic robots or research.
+**Nauvis playtest · Factorio 2.1 + Space Age.** Start a new Freeplay map. The mod doesn't convert existing factories into characterless starts. Planetary vehicle drops and a complete progression audit are still ahead; this isn't a verified path to the solar system edge yet.
 
-## Run the expedition test
+## Install
 
-With Factorio 2.1 and Space Age installed, run:
+Copy the inner `ghost-in-the-machine` folder (the one containing `info.json`) into your [Factorio mods directory](https://wiki.factorio.com/Application_directory). On macOS, `make link` links the checkout there instead. Restart Factorio, enable **Ghost in the Machine** and **Space Age**, then select **Single player → New game → Freeplay**.
 
-```sh
-bash tests/run.sh
-```
+## Your first expedition
 
-The runner defaults to the macOS Steam installation. Set `FACTORIO` to the path of the Factorio executable for another installation. Each run creates an isolated `.sandbox.*` directory for its configuration, mods and logs. It does not use your normal saves or mod list.
+1. Open the red passive provider chest to see your stock. Use the remote ghost picker to place drills, furnaces and assemblers. You start with 25 construction bots, no logistic bots and no research. Smelt 50 iron plates and 10 copper plates, then manufacture a lab.
+2. Leave space in the yellow storage chest for deconstruction. The recycler is yours to set up. There are no protected buildings, replacement kits or emergency power sources.
+3. Research Automobilism and build a car and a vehicle alternator. Fit the starting personal roboport and up to three 2×2 alternators in the car's 4×4 grid. Each alternator supplies up to 30 kW from the vehicle's fuel, even when parked. Allow about four minutes for the first launch from an empty roboport with one alternator.
+4. Load fuel, construction bots and supplies before leaving. Cars and tanks provide local map vision. Park near your ghosts; the vehicle's bots build from its trunk. Request magazines in a turret's ammo slot to arm it once. Continuous resupply still needs automation.
 
-In the [test scenario](tests/expedition/control.lua), base construction robots install a personal roboport and load the car. Outside base coverage, the car's own robots build a turret, supply ammunition and recover the turret and magazines. The test also measures time to first launch from an empty roboport at a simulated 30 kW.
+## Development
 
-The test creates item requests through the game API and moves the car directly to the site. It does not verify the remote-view controls, driving, visibility or fuel consumption.
+`make test` runs the isolated [freeplay start](tests/awakening/control.lua), [alternator](tests/alternator/control.lua), [construction expedition](tests/expedition/control.lua) and [vehicle vision](tests/vision/control.lua) scenarios. Run one with `bash tests/run.sh expedition`. Set `FACTORIO` to your executable if not using the default macOS Steam installation.
 
-## Next playable slice
-
-Start on Nauvis with four roboports, solar power, construction bots, limited equipment and no character. Build the first factory remotely, then equip a car with a fuel-powered alternator and the starting personal roboport to establish an oil outpost. Keep vanilla research and recipes wherever possible.
+The tests use the Factorio engine and real robots, but create inventory requests by script, not mouse clicks. Each run writes logs to its own `.sandbox.*` folder, separate from your saves and mods. `make package` exports the committed mod from `HEAD` to `dist/` as a versioned zip.
