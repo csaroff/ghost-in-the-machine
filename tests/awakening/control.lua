@@ -1,0 +1,63 @@
+-- Run the real Space Age freeplay scripts, including their starter settings.
+require('__base__/script/freeplay/control.lua')
+
+script.on_nth_tick(120, function(event)
+  local surface = game.surfaces[1]
+  local force = game.forces.player
+  local function find(name)
+    return surface.find_entities_filtered{name=name, force=force}
+  end
+  if event.tick == 120 then
+    local player = assert(game.get_player(1))
+    assert(remote.call('freeplay', 'get_disable_crashsite'), 'the wreck would overlap the installation')
+    assert(not next(remote.call('freeplay', 'get_created_items')))
+    assert(not player.character and player.controller_type == defines.controllers.remote)
+    -- Closing the map must not expose a god-mode inventory.
+    player.exit_remote_view()
+  elseif event.tick == 240 then
+    local player = game.get_player(1)
+    assert(player.controller_type == defines.controllers.remote, 'escaped remote view')
+    assert(#find('character') == 0)
+    -- One connected installation, not four independent pools of robots.
+    local ports = find('roboport')
+    assert(#ports == 4)
+    local network = ports[1].logistic_network
+    assert(network and network.all_construction_robots == 25 and network.all_logistic_robots == 0)
+    for name, count in pairs{['solar-panel']=24, accumulator=20, radar=1, recycler=1,
+      ['passive-provider-chest']=1, ['storage-chest']=1, ['requester-chest']=1} do
+      local entities = find(name)
+      assert(#entities == count, name)
+      for _, entity in pairs(entities) do
+        if entity.electric_buffer_size then
+          assert(entity.electric_network_id and entity.electric_network_id == ports[1].electric_network_id, name)
+        end
+      end
+    end
+    assert(not force.technologies.automation.researched)
+    local provider = find('passive-provider-chest')[1]
+    assert(provider.get_item_count('personal-roboport-equipment') == 1)
+    -- A player with no inventory must be able to build their first assembler.
+    local site = surface.find_non_colliding_position('assembling-machine-1', provider.position, 12, 1)
+    player.cursor_ghost = 'assembling-machine-1'
+    player.build_from_cursor{position=site}
+    assert(#find('entity-ghost') == 1, 'remote cursor did not place the assembler ghost')
+  elseif event.tick == 1800 then
+    assert(#find('assembling-machine-1') == 1, 'starting robots never built the assembler')
+    assert(find('passive-provider-chest')[1].get_item_count('assembling-machine-1') == 3)
+    log('PASS first assembler built from the provider chest')
+    -- Skip manufacturing the car, but use the real remote player as its driver.
+    local site = surface.find_non_colliding_position('car', {0, 18}, 20, 1)
+    local car = assert(surface.create_entity{name='car', position=site, force=force})
+    car.get_fuel_inventory().insert{name='coal',count=1}
+    local player = game.get_player(1)
+    car.set_driver(player)
+    assert(player.controller_type == defines.controllers.remote and player.driving)
+    car.set_driver(nil)
+    assert(not player.character and player.controller_type == defines.controllers.remote)
+    log('PASS remote driver entered and left the car')
+  elseif event.tick > 1800 and event.tick <= 25200 then
+    for _, port in pairs(find('roboport')) do assert(port.energy > 0, 'blackout during the first night') end
+    assert(find('radar')[1].energy > 0)
+    if event.tick == 25200 then log('TEST PASS awakening') end
+  end
+end)
