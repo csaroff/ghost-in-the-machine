@@ -9,3 +9,5 @@ data:extend{{
 local car = data.raw.car.car
 car.equipment_grid = "expedition-car-grid"
 car.allow_remote_driving = true
+
+require("alternator-data")

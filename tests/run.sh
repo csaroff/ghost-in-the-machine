@@ -1,11 +1,17 @@
 #!/bin/bash
 set -eu
 cd "$(dirname "$0")/.."
+if [[ $# == 0 ]]; then
+  for scenario in awakening alternator expedition vision; do
+    bash tests/run.sh "$scenario"
+  done
+  exit 0
+fi
 game="${FACTORIO:-$HOME/Library/Application Support/Steam/steamapps/common/Factorio/factorio.app/Contents/MacOS/factorio}"
 sandbox="$(mktemp -d "$PWD/.sandbox.XXXXXX")"
 echo "Sandbox: $sandbox"
 mkdir -p "$sandbox/mods" "$sandbox/scenarios"
-scenario=${1:-expedition}
+scenario=$1
 cp -R "tests/$scenario" "$sandbox/scenarios/"
 ln -s "$PWD/ghost-in-the-machine" "$sandbox/mods/ghost-in-the-machine"
 printf '[path]\nread-data=__PATH__system-read-data__\nwrite-data=%s\n' "$sandbox" > "$sandbox/config.ini"

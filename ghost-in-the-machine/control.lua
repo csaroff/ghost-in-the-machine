@@ -1,4 +1,5 @@
 require("vision")
+require("alternator")
 local install = require("installation")
 local controllers = defines.controllers
 

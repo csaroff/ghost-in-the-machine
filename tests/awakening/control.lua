@@ -47,7 +47,7 @@ script.on_nth_tick(120, function(event)
     log('PASS first assembler built from the provider chest')
     -- Skip manufacturing the car, but use the real remote player as its driver.
     local site = surface.find_non_colliding_position('car', {0, 18}, 20, 1)
-    local car = assert(surface.create_entity{name='car', position=site, force=force})
+    local car = assert(surface.create_entity{name='car', position=site, force=force, raise_built=true})
     car.get_fuel_inventory().insert{name='coal',count=1}
     local player = game.get_player(1)
     car.set_driver(player)
