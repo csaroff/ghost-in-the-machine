@@ -1,5 +1,7 @@
 # Ghost in the Machine
 
+**Authors:** Chaskin Saroff and Dylan Bruning
+
 A Factorio: Space Age mod about building a factory without an engineer. The goal is to reach the edge of the solar system using only remote view, blueprints, construction robots and remotely driven vehicles.
 
 **Prototype — not yet a playable characterless start.** The mod currently enables remote driving for cars and gives them a 4×4 equipment grid. The first experiment asks whether a car can build and supply an outpost beyond the reach of a stationary roboport, without logistic robots or research.
