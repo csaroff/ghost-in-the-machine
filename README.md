@@ -1,6 +1,6 @@
 # Ghost in the Machine
 
-**Authors:** Chaskin Saroff and Dylan Bruning
+**Authors:** Chaskin Saroff and Dylan Bruening
 
 A Factorio: Space Age mod about building a factory without an engineer. The goal is to reach the edge of the solar system using only remote view, blueprints, construction robots and remotely driven vehicles.
 

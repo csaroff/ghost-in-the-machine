@@ -3,6 +3,6 @@
   "title": "Ghost in the Machine",
   "version": "0.1.0",
   "factorio_version": "2.1",
-  "author": "Chaskin Saroff, Dylan Bruning",
+  "author": "Chaskin Saroff, Dylan Bruening",
   "dependencies": ["space-age"]
 }
