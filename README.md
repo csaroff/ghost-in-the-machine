@@ -12,7 +12,7 @@ Copy the inner `ghost-in-the-machine` folder (the one containing `info.json`) in
 
 ## Your first expedition
 
-1. Open the red passive provider chest to see your stock. Use the remote ghost picker to place drills, furnaces and assemblers. You start with 25 construction bots, no logistic bots and no research. Smelt 50 iron plates and 10 copper plates, then manufacture a lab.
+1. Open the yellow storage chest to see your supplies, including 20 construction bots and 3 logistic bots in reserve. The roboports start with 5 construction bots and 2 logistic bots active across the network. The red passive provider chest starts empty. Hover over a building in storage and press **Q** to place a ghost. You start with no research. Smelt 50 iron plates and 10 copper plates, then manufacture a lab.
 2. Leave space in the yellow storage chest for deconstruction. The recycler is yours to set up. There are no protected buildings, replacement kits or emergency power sources.
 3. Research Automobilism and build a car and a vehicle alternator. Fit the starting personal roboport and up to three 2×2 alternators in the car's 4×4 grid. Each alternator supplies up to 30 kW from the vehicle's fuel, even when parked. Allow about four minutes for the first launch from an empty roboport with one alternator.
 4. Load fuel, construction bots and supplies before leaving. Cars and tanks provide local map vision. Park near your ghosts; the vehicle's bots build from its trunk. Request magazines in a turret's ammo slot to arm it once. Continuous resupply still needs automation.

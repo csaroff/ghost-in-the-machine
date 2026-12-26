@@ -3,7 +3,7 @@ local supplies = {
   ["transport-belt"] = 200, inserter = 30, ["burner-inserter"] = 10,
   ["small-electric-pole"] = 50, ["wooden-chest"] = 10,
   ["iron-plate"] = 200, ["copper-plate"] = 100, coal = 100, wood = 50,
-  ["personal-roboport-equipment"] = 1
+  ["personal-roboport-equipment"] = 1, ["construction-robot"] = 20, ["logistic-robot"] = 3
 }
 
 return function(surface, force)
@@ -45,21 +45,24 @@ return function(surface, force)
 
   place("radar", 0.5, 12.5)
   place("recycler", 6, 0)
-  place("storage-chest", 0.5, 0.5)
+  local starter = place("storage-chest", 0.5, 0.5)
   place("requester-chest", 2.5, 0.5)
-  local provider = place("passive-provider-chest", -1.5, 0.5)
+  place("passive-provider-chest", -1.5, 0.5)
   for name, count in pairs(supplies) do
-    assert(provider.insert{name=name, count=count} == count)
+    assert(starter.insert{name=name, count=count} == count)
   end
 
-  local count = 7
-  for _, x in ipairs{-16, 16} do
-    for _, y in ipairs{-16, 16} do
-      local port = place("roboport", x, y)
-      -- Precharge the ports so their initial draw doesn't overwhelm the array.
-      port.energy = port.electric_buffer_size
-      port.get_inventory(defines.inventory.roboport_robot).insert{name="construction-robot", count=count}
-      count = 6
-    end
+  local function deploy(x, y, builders, couriers)
+    local port = place("roboport", x, y)
+    -- Precharge the ports so their initial draw doesn't overwhelm the array.
+    port.energy = port.electric_buffer_size
+    local bots = port.get_inventory(defines.inventory.roboport_robot)
+    bots.insert{name="construction-robot", count=builders}
+    if couriers > 0 then bots.insert{name="logistic-robot", count=couriers} end
   end
+
+  deploy(-16, -16, 2, 0)
+  deploy( 16, -16, 1, 1)
+  deploy(-16,  16, 1, 1)
+  deploy( 16,  16, 1, 0)
 end

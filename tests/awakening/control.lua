@@ -22,7 +22,8 @@ script.on_nth_tick(120, function(event)
     local ports = find('roboport')
     assert(#ports == 4)
     local network = ports[1].logistic_network
-    assert(network and network.all_construction_robots == 25 and network.all_logistic_robots == 0)
+    assert(network and network.all_construction_robots == 5 and network.all_logistic_robots == 2,
+      'only five builders and two couriers should start deployed')
     for name, count in pairs{['solar-panel']=24, accumulator=20, radar=1, recycler=1,
       ['passive-provider-chest']=1, ['storage-chest']=1, ['requester-chest']=1} do
       local entities = find(name)
@@ -34,17 +35,21 @@ script.on_nth_tick(120, function(event)
       end
     end
     assert(not force.technologies.automation.researched)
-    local provider = find('passive-provider-chest')[1]
-    assert(provider.get_item_count('personal-roboport-equipment') == 1)
+    -- The player can allocate the reserves later and use the empty provider for production.
+    local starter = find('storage-chest')[1]
+    assert(starter.get_item_count('construction-robot') == 20)
+    assert(starter.get_item_count('logistic-robot') == 3)
+    assert(starter.get_item_count('personal-roboport-equipment') == 1)
+    assert(find('passive-provider-chest')[1].get_inventory(defines.inventory.chest).is_empty())
     -- A player with no inventory must be able to build their first assembler.
-    local site = surface.find_non_colliding_position('assembling-machine-1', provider.position, 12, 1)
+    local site = surface.find_non_colliding_position('assembling-machine-1', starter.position, 12, 1)
     player.cursor_ghost = 'assembling-machine-1'
     player.build_from_cursor{position=site}
     assert(#find('entity-ghost') == 1, 'remote cursor did not place the assembler ghost')
   elseif event.tick == 1800 then
     assert(#find('assembling-machine-1') == 1, 'starting robots never built the assembler')
-    assert(find('passive-provider-chest')[1].get_item_count('assembling-machine-1') == 3)
-    log('PASS first assembler built from the provider chest')
+    assert(find('storage-chest')[1].get_item_count('assembling-machine-1') == 3)
+    log('PASS first assembler built from the storage chest')
     -- Skip manufacturing the car, but use the real remote player as its driver.
     local site = surface.find_non_colliding_position('car', {0, 18}, 20, 1)
     local car = assert(surface.create_entity{name='car', position=site, force=force, raise_built=true})
