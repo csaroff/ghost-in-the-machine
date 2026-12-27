@@ -1,4 +1,4 @@
-# Ghost in the Machine
+# Recursive Self Improvement
 
 **Authors:** Chaskin Saroff and Dylan Bruening
 
@@ -8,7 +8,7 @@ Play Factorio: Space Age without an engineer. Place ghosts from the map, send co
 
 ## Install
 
-Copy the inner `ghost-in-the-machine` folder (the one containing `info.json`) into your [Factorio mods directory](https://wiki.factorio.com/Application_directory). On macOS, `make link` links the checkout there instead. Restart Factorio, enable **Ghost in the Machine** and **Space Age**, then select **Single player → New game → Freeplay**.
+Copy the inner `ghost-in-the-machine` folder (the one containing `info.json`) into your [Factorio mods directory](https://wiki.factorio.com/Application_directory). On macOS, `make link` links the checkout there instead. Restart Factorio, enable **Recursive Self Improvement** and **Space Age**, then select **Single player → New game → Freeplay**.
 
 ## Time controls
 
