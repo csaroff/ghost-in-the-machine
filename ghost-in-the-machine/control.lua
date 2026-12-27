@@ -1,5 +1,6 @@
 require("vision")
 require("alternator")
+require("speed")
 local install = require("installation")
 local controllers = defines.controllers
 
@@ -26,6 +27,7 @@ script.on_event(defines.events.on_player_created, function(event)
   player.toggle_menu_leaves_remote_view = false
   player.set_controller{type=controllers.remote, surface=game.surfaces[1],
     position=game.forces.player.get_spawn_position(game.surfaces[1])}
+  player.print({"gitm.welcome"})
 end)
 
 script.on_event(defines.events.on_player_controller_changed, function(event)

@@ -10,6 +10,17 @@ Play Factorio: Space Age without an engineer. Place ghosts from the map, send co
 
 Copy the inner `ghost-in-the-machine` folder (the one containing `info.json`) into your [Factorio mods directory](https://wiki.factorio.com/Application_directory). On macOS, `make link` links the checkout there instead. Restart Factorio, enable **Ghost in the Machine** and **Space Age**, then select **Single player → New game → Freeplay**.
 
+## Time controls
+
+Use the top-left buttons or rebind these shortcuts in **Settings → Controls**. On Mac, Alt is Option.
+
+| Shortcut | Action |
+| --- | --- |
+| Alt+P | Pause or resume at the previous speed |
+| Alt+1 / Alt+2 / Alt+3 / Alt+4 | Run at 1× / 2× / 4× / 8×, including from pause |
+
+Pause to inspect the factory; resume to place ghosts. Speed changes affect everyone in multiplayer, including the biters. Other players get a notification when you change speed. The selected speed is a target, not a guarantee of performance.
+
 ## Your first expedition
 
 1. Open the yellow storage chest to see your supplies, including 20 construction bots and 3 logistic bots in reserve. The roboports start with 5 construction bots and 2 logistic bots active across the network. The red passive provider chest starts empty. Hover over a building in storage and press **Q** to place a ghost. You start with no research. Smelt 50 iron plates and 10 copper plates, then manufacture a lab.
@@ -19,6 +30,6 @@ Copy the inner `ghost-in-the-machine` folder (the one containing `info.json`) in
 
 ## Development
 
-`make test` runs the isolated [freeplay start](tests/awakening/control.lua), [alternator](tests/alternator/control.lua), [construction expedition](tests/expedition/control.lua) and [vehicle vision](tests/vision/control.lua) scenarios. Run one with `bash tests/run.sh expedition`. Set `FACTORIO` to your executable if not using the default macOS Steam installation.
+`make test` runs the isolated [freeplay start](tests/awakening/control.lua), [alternator](tests/alternator/control.lua), [construction expedition](tests/expedition/control.lua), [time controls](tests/speed/check.lua) and [vehicle vision](tests/vision/control.lua) scenarios. Run one with `bash tests/run.sh expedition`. Set `FACTORIO` to your executable if not using the default macOS Steam installation.
 
 The tests use the Factorio engine and real robots, but create inventory requests by script, not mouse clicks. Each run writes logs to its own `.sandbox.*` folder, separate from your saves and mods. `make package` exports the committed mod from `HEAD` to `dist/` as a versioned zip.
