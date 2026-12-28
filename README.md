@@ -10,6 +10,8 @@ Play Factorio: Space Age without an engineer. Place ghosts from the map, send co
 
 Copy the inner `ghost-in-the-machine` folder (the one containing `info.json`) into your [Factorio mods directory](https://wiki.factorio.com/Application_directory). On macOS, `make link` links the checkout there instead. Restart Factorio, enable **Recursive Self Improvement** and **Space Age**, then select **Single player → New game → Freeplay**.
 
+**RSI applies to every Freeplay preset.** Look for the `RSI —` prefix on the built-in map presets. Disable the mod before starting or loading a standard Freeplay game.
+
 ## Time controls
 
 Use the top-left buttons or rebind these shortcuts in **Settings → Controls**. On Mac, Alt is Option.
