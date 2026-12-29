@@ -1,0 +1,1 @@
+-- The mod-side check runs installation against purpose-built surfaces.

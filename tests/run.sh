@@ -2,7 +2,7 @@
 set -eu
 cd "$(dirname "$0")/.."
 if [[ $# == 0 ]]; then
-  for scenario in awakening alternator expedition vision speed; do
+  for scenario in awakening terrain engineer alternator expedition vision speed; do
     bash tests/run.sh "$scenario"
   done
   exit 0

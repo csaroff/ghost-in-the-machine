@@ -21,12 +21,13 @@ script.on_event(defines.events.on_player_created, function(event)
   player.set_controller{type=controllers.god}
   if character then character.destroy() end
   if not storage.installed then
-    install(game.surfaces[1], game.forces.player)
+    storage.site = install(game.surfaces[1], game.forces.player)
     storage.installed = true
   end
   player.toggle_menu_leaves_remote_view = false
   player.set_controller{type=controllers.remote, surface=game.surfaces[1],
-    position=game.forces.player.get_spawn_position(game.surfaces[1])}
+    position=storage.site or game.forces.player.get_spawn_position(game.surfaces[1])}
+  if storage.site and event.player_index == 1 then player.print({"gitm.salvage"}) end
   player.print({"gitm.welcome"})
 end)
 

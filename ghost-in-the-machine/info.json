@@ -1,7 +1,7 @@
 {
   "name": "ghost-in-the-machine",
   "title": "Recursive Self Improvement",
-  "version": "0.1.4",
+  "version": "0.2.0",
   "description": "Replaces Freeplay with a characterless start. Build from the map using construction robots and remotely driven vehicles. Disable this mod before starting or loading standard Freeplay.",
   "factorio_version": "2.1",
   "author": "Chaskin Saroff, Dylan Bruening",
